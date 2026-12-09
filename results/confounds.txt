@@ -1,0 +1,6 @@
+baseline, one entry per repo: N=22 rho(root score, share of deps < 4) = -0.66 p = 0.0010
+  confound check: rho(root score, number of dependency repos) = +0.31; rho(root score, share of deps with Scorecard data) = -0.21
+drop deps shared by >= 10 roots: N=21 rho(root score, share of deps < 4) = -0.71 p = 0.0003
+drop deps shared by >= 5 roots: N=19 rho(root score, share of deps < 4) = -0.75 p = 0.0005
+direct deps only: N=21 rho(root score, share of deps < 4) = -0.62 p = 0.0035
+transitive deps only: N=21 rho(root score, share of deps < 4) = -0.55 p = 0.0088

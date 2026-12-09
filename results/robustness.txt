@@ -1,2 +1,8 @@
 --- all
+frac_score_lt4: N=21 rho=-0.76 permutation p=0.0001 bootstrap 95% CI [-0.92, -0.41] leave-one-out range [-0.84 (drop JuliusBrussee__caveman), -0.72 (drop prometheus__prometheus)]
+frac_with_osv: N=21 rho=-0.40 permutation p=0.0727 bootstrap 95% CI [-0.73, +0.07] leave-one-out range [-0.51 (drop jesseduffield__lazygit), -0.31 (drop jesseduffield__lazydocker)]
+median_dep_score: N=21 rho=+0.59 permutation p=0.0065 bootstrap 95% CI [+0.19, +0.87] leave-one-out range [+0.53 (drop moby__moby), +0.69 (drop go-gitea__gitea)]
 --- unique_repo
+frac_score_lt4: N=21 rho=-0.72 permutation p=0.0000 bootstrap 95% CI [-0.89, -0.37] leave-one-out range [-0.81 (drop JuliusBrussee__caveman), -0.68 (drop moby__moby)]
+frac_with_osv: N=21 rho=-0.40 permutation p=0.0727 bootstrap 95% CI [-0.73, +0.07] leave-one-out range [-0.51 (drop jesseduffield__lazygit), -0.31 (drop jesseduffield__lazydocker)]
+median_dep_score: N=21 rho=+0.69 permutation p=0.0009 bootstrap 95% CI [+0.34, +0.92] leave-one-out range [+0.64 (drop moby__moby), +0.78 (drop wagoodman__dive)]

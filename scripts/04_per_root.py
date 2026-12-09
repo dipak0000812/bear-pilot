@@ -37,12 +37,13 @@ for tag, skip, uniq in [("all", set(), False), ("no_mirror_repos", MIRROR, False
         if len(scored) < 20: continue
         fw = sum(1 for d in scored if num(d["score"]) < 4) / len(scored)
         fv = sum(1 for d in es if int(d["osv_vuln_count"] or 0) > 0) / len(es)
-        rows.append([root, s, len(es), len(scored), round(fw, 3), round(fv, 3)])
+        rows.append([root, s, len(es), len(scored), round(fw, 3), round(fv, 3), round(med([num(d["score"]) for d in scored]), 2)])
     with open(f"results/per_root_{tag}.csv", "w", newline="") as f:
-        w = csv.writer(f); w.writerow(["root", "root_score", "deps", "deps_scored", "frac_score_lt4", "frac_with_osv"]); w.writerows(rows)
+        w = csv.writer(f); w.writerow(["root", "root_score", "deps", "deps_scored", "frac_score_lt4", "frac_with_osv", "median_dep_score"]); w.writerows(rows)
     sc = [r[1] for r in rows]
     print(f"\n== {tag}: N={len(rows)} roots (>=20 scored deps) ==")
     print(f"  median frac of scored deps with score<4: {med([r[4] for r in rows]):.1%}; median frac of deps with OSV vuln: {med([r[5] for r in rows]):.1%}")
     print(f"  Spearman(root score, frac<4) = {spearman(sc, [r[4] for r in rows]):+.2f}")
     print(f"  Spearman(root score, frac OSV) = {spearman(sc, [r[5] for r in rows]):+.2f}")
+    print(f"  Spearman(root score, median dep score) = {spearman(sc, [r[6] for r in rows]):+.2f}")
     print("  (with N around 20-25, |rho| under ~0.4 is not distinguishable from noise)")
