@@ -1,0 +1,18 @@
+
+== all: N=21 roots (>=20 scored deps) ==
+  median frac of scored deps with score<4: 32.3%; median frac of deps with OSV vuln: 0.7%
+  Spearman(root score, frac<4) = -0.76
+  Spearman(root score, frac OSV) = -0.40
+  (with N around 20-25, |rho| under ~0.4 is not distinguishable from noise)
+
+== no_mirror_repos: N=21 roots (>=20 scored deps) ==
+  median frac of scored deps with score<4: 33.7%; median frac of deps with OSV vuln: 0.4%
+  Spearman(root score, frac<4) = -0.75
+  Spearman(root score, frac OSV) = -0.38
+  (with N around 20-25, |rho| under ~0.4 is not distinguishable from noise)
+
+== unique_repo: N=21 roots (>=20 scored deps) ==
+  median frac of scored deps with score<4: 35.3%; median frac of deps with OSV vuln: 0.7%
+  Spearman(root score, frac<4) = -0.72
+  Spearman(root score, frac OSV) = -0.40
+  (with N around 20-25, |rho| under ~0.4 is not distinguishable from noise)

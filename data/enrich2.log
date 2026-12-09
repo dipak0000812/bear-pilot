@@ -1,0 +1,36 @@
+scorecard 50/1599
+scorecard 100/1599
+scorecard 150/1599
+scorecard 200/1599
+scorecard 250/1599
+scorecard 300/1599
+scorecard 350/1599
+scorecard 400/1599
+scorecard 450/1599
+scorecard 500/1599
+scorecard 550/1599
+scorecard 600/1599
+scorecard 650/1599
+scorecard 700/1599
+scorecard 750/1599
+scorecard 800/1599
+scorecard 850/1599
+scorecard 900/1599
+scorecard 950/1599
+scorecard 1000/1599
+scorecard 1050/1599
+scorecard 1100/1599
+scorecard 1150/1599
+scorecard 1200/1599
+scorecard 1250/1599
+scorecard 1300/1599
+scorecard 1350/1599
+scorecard 1400/1599
+scorecard 1450/1599
+scorecard 1500/1599
+scorecard 1550/1599
+
+unique purls: 3057
+by status: {'no_scorecard': 399, 'ok': 2575, 'unmapped': 83}
+purls with >=1 OSV vuln: 88
+roots by status: {'ok': 23, 'no_scorecard': 7, 'error': 0}

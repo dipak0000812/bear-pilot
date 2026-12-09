@@ -1,0 +1,2 @@
+avelino/awesome-go: link list, not software
+no manual exclusions except awesome-go; caveman, CLIProxyAPI and open-code-review checked: primary language Go, real software

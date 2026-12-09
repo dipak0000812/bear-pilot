@@ -1,0 +1,64 @@
+
+===== variant: all =====
+roots 30; dependency edges 5227 (self-repo edges excluded: 56); edge status: {'no_scorecard': 580, 'ok': 4496, 'unmapped': 151}
+roots with Scorecard data: 23
+
+Q1: 1294 unique repos with data. Top 8 checks by failure rate (score < 5, conclusive only):
+  CII-Best-Practices       fail 1274/1294 = 98.5%  inconclusive 0
+  Branch-Protection        fail 735/836 = 87.9%  inconclusive 458
+  SAST                     fail 1045/1238 = 84.4%  inconclusive 56
+  Fuzzing                  fail 1045/1293 = 80.8%  inconclusive 1
+  Signed-Releases          fail 85/120 = 70.8%  inconclusive 1174
+  Security-Policy          fail 907/1294 = 70.1%  inconclusive 0
+  Token-Permissions        fail 638/910 = 70.1%  inconclusive 384
+  Pinned-Dependencies      fail 652/940 = 69.4%  inconclusive 354
+
+Q2:
+  well-scored >= 7, weak = score < 4 or known OSV vuln: N=7 roots; >=1 weak by score 7/7, by OSV 5/7, either 7/7; direct 7/7, transitive 7/7; median weak deps per root 43
+  well-scored >= 8, weak = score < 5 or known OSV vuln: N=3 roots; >=1 weak by score 3/3, by OSV 3/3, either 3/3; direct 3/3, transitive 3/3; median weak deps per root 60
+
+Q3:
+  weak = score < 4 or OSV: 629 distinct weak modules, 1470 (root,module) edges; top 10 cover 191/1470; weak in >=3 roots: 138
+     26 roots  golang.org/x/sync  (repo score 3.6)
+     25 roots  github.com/mattn/go-isatty  (repo score 3.2)
+     21 roots  github.com/cespare/xxhash/v2  (repo score 3)
+     20 roots  golang.org/x/time  (repo score 3.5)
+     18 roots  golang.org/x/oauth2  (repo score 3.5)
+     17 roots  github.com/go-logr/stdr  (repo score 3.3)
+     16 roots  github.com/beorn7/perks  (repo score 2.1)
+     16 roots  github.com/pkg/errors  (repo score 3.3)
+     16 roots  golang.org/x/crypto  (repo score 5)
+     16 roots  golang.org/x/term  (repo score 3.8)
+  weak = score < 4 only: 586 distinct weak modules, 1371 (root,module) edges; top 10 cover 190/1371; weak in >=3 roots: 128
+
+===== variant: no_kubernetes =====
+roots 29; dependency edges 5025 (self-repo edges excluded: 56); edge status: {'no_scorecard': 557, 'ok': 4322, 'unmapped': 146}
+roots with Scorecard data: 22
+
+Q1: 1254 unique repos with data. Top 8 checks by failure rate (score < 5, conclusive only):
+  CII-Best-Practices       fail 1235/1254 = 98.5%  inconclusive 0
+  Branch-Protection        fail 723/823 = 87.8%  inconclusive 431
+  SAST                     fail 1005/1198 = 83.9%  inconclusive 56
+  Fuzzing                  fail 1006/1253 = 80.3%  inconclusive 1
+  Security-Policy          fail 895/1254 = 71.4%  inconclusive 0
+  Signed-Releases          fail 82/117 = 70.1%  inconclusive 1137
+  Token-Permissions        fail 629/900 = 69.9%  inconclusive 354
+  Pinned-Dependencies      fail 644/927 = 69.5%  inconclusive 327
+
+Q2:
+  well-scored >= 7, weak = score < 4 or known OSV vuln: N=6 roots; >=1 weak by score 6/6, by OSV 4/6, either 6/6; direct 6/6, transitive 6/6; median weak deps per root 42.0
+  well-scored >= 8, weak = score < 5 or known OSV vuln: N=3 roots; >=1 weak by score 3/3, by OSV 3/3, either 3/3; direct 3/3, transitive 3/3; median weak deps per root 60
+
+Q3:
+  weak = score < 4 or OSV: 613 distinct weak modules, 1427 (root,module) edges; top 10 cover 183/1427; weak in >=3 roots: 137
+     25 roots  github.com/mattn/go-isatty  (repo score 3.2)
+     25 roots  golang.org/x/sync  (repo score 3.6)
+     20 roots  github.com/cespare/xxhash/v2  (repo score 3)
+     19 roots  golang.org/x/time  (repo score 3.5)
+     17 roots  golang.org/x/oauth2  (repo score 3.5)
+     16 roots  github.com/go-logr/stdr  (repo score 3.3)
+     16 roots  github.com/pkg/errors  (repo score 3.3)
+     15 roots  github.com/beorn7/perks  (repo score 2.1)
+     15 roots  github.com/klauspost/cpuid/v2  (repo score 3.9)
+     15 roots  golang.org/x/crypto  (repo score 5)
+  weak = score < 4 only: 575 distinct weak modules, 1334 (root,module) edges; top 10 cover 183/1334; weak in >=3 roots: 127

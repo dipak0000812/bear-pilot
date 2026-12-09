@@ -1,0 +1,7 @@
+root,root_score,deps_total,deps_scored,weak_score,weak_osv,weak_any,weak_direct,weak_transitive
+caddyserver__caddy,8.4,168,150,33,2,35,11,24
+etcd-io__etcd,7,76,66,14,0,14,2,12
+go-gitea__gitea,7.2,221,183,60,0,60,19,41
+grafana__grafana,7.2,616,524,144,2,146,41,105
+moby__moby,9.1,293,259,38,2,40,11,29
+prometheus__prometheus,8.8,253,228,43,1,44,20,24

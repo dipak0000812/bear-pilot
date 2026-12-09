@@ -1,0 +1,4 @@
+root,root_score,deps_total,deps_scored,weak_score,weak_osv,weak_any,weak_direct,weak_transitive
+caddyserver__caddy,8.4,168,150,58,2,60,18,42
+moby__moby,9.1,293,259,55,2,57,21,36
+prometheus__prometheus,8.8,253,228,63,1,63,30,33
