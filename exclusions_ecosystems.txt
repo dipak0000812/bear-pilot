@@ -1,1 +1,12 @@
-<repo>: <reason>
+trekhleb/javascript-algorithms: algorithms and data structures with explanations (learning collection)
+Snailclimb/JavaGuide: interview guide (docs)
+airbnb/javascript: style guide
+Chalarangelo/30-seconds-of-code: coding articles
+microsoft/Web-Dev-For-Beginners: 24-lesson curriculum
+byoungd/up: life-learning guide (docs)
+leonardomso/33-js-concepts: list of concepts to learn
+azl397985856/leetcode: LeetCode solutions
+poteto/hiring-without-whiteboards: list of companies
+vinta/awesome-python: curated list
+TheAlgorithms/Python: algorithm implementations collection
+d2l-ai/d2l-zh: textbook

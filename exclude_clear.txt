@@ -1,0 +1,12 @@
+trekhleb/javascript-algorithms
+Snailclimb/JavaGuide
+airbnb/javascript
+Chalarangelo/30-seconds-of-code
+microsoft/Web-Dev-For-Beginners
+byoungd/up
+leonardomso/33-js-concepts
+azl397985856/leetcode
+poteto/hiring-without-whiteboards
+vinta/awesome-python
+TheAlgorithms/Python
+d2l-ai/d2l-zh

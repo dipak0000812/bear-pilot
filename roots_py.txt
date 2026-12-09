@@ -1,6 +1,4 @@
-vinta/awesome-python
 NousResearch/hermes-agent
-TheAlgorithms/Python
 yt-dlp/yt-dlp
 huggingface/transformers
 AUTOMATIC1111/stable-diffusion-webui
@@ -28,3 +26,5 @@ PaddlePaddle/PaddleOCR
 home-assistant/core
 django/django
 unclecode/crawl4ai
+OpenMontageInc/OpenMontage
+opendatalab/MinerU

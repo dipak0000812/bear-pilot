@@ -1,13 +1,13 @@
 33 comparisons (>= 10 conclusive roots in both); Bonferroni threshold for 0.05 = 0.0015
-  p=0.0019  Fuzzing                Go 11/23  vs  JavaScript 17/18
-  p=0.0111  Fuzzing                Go 11/23  vs  Python 12/13
-  p=0.0113  Security-Policy        Go 4/23  vs  Python 8/13
-  p=0.0390  Code-Review            Go 12/23  vs  Python 2/13
-  p=0.0586  Token-Permissions      Go 16/22  vs  JavaScript 7/17
-  p=0.0679  CII-Best-Practices     Go 17/23  vs  Python 13/13
-  p=0.1082  Pinned-Dependencies    Go 16/23  vs  JavaScript 7/17
-  p=0.1082  SAST                   Go 12/19  vs  Python 11/12
-  p=0.1121  CII-Best-Practices     Go 17/23  vs  JavaScript 17/18
-  p=0.1285  Code-Review            JavaScript 8/18  vs  Python 2/13
-  p=0.1297  Pinned-Dependencies    JavaScript 7/17  vs  Python 9/12
-  p=0.1570  Security-Policy        JavaScript 6/18  vs  Python 8/13
+  p=0.0084  Token-Permissions      Go 16/22  vs  JavaScript 4/15
+  p=0.0238  Code-Review            Go 12/23  vs  Python 1/11
+  p=0.0238  Fuzzing                Go 11/23  vs  Python 10/11
+  p=0.0414  Pinned-Dependencies    JavaScript 5/15  vs  Python 8/10
+  p=0.0447  Security-Policy        Go 4/23  vs  Python 6/11
+  p=0.0458  Pinned-Dependencies    Go 16/23  vs  JavaScript 5/15
+  p=0.0464  Fuzzing                Go 11/23  vs  JavaScript 14/17
+  p=0.0486  Token-Permissions      JavaScript 4/15  vs  Python 7/10
+  p=0.0873  SAST                   JavaScript 8/16  vs  Python 9/10
+  p=0.0946  Security-Policy        JavaScript 3/17  vs  Python 6/11
+  p=0.0987  Code-Review            JavaScript 7/17  vs  Python 1/11
+  p=0.1454  CII-Best-Practices     Go 17/23  vs  Python 11/11
