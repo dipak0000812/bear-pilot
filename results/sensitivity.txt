@@ -1,0 +1,19 @@
+A. rho(root score, share of dependencies that are weak); roots need >= 20 usable deps
+  score<4, no-Scorecard excluded     N=21 rho=-0.757
+  score<4 or OSV, excluded           N=21 rho=-0.733
+  no-Scorecard counted weak          N=21 rho=-0.728
+  no-Scorecard counted not weak      N=21 rho=-0.733
+  golang.org/x modules removed       N=21 rho=-0.743
+
+B. Concentration: smallest number of modules covering 50% of (root,module) edges
+  all 30 roots, x/* kept: weak: 90 of 629 modules cover 737/1470; all deps: 266 of 1902 modules cover 2614/5227
+  all 30 roots, x/* removed: weak: 99 of 616 modules cover 673/1346; all deps: 277 of 1883 modules cover 2479/4958
+  23 roots with Scorecard data, x/* kept: weak: 89 of 511 modules cover 516/1032; all deps: 253 of 1575 modules cover 1913/3824
+  23 roots with Scorecard data, x/* removed: weak: 99 of 499 modules cover 471/940; all deps: 263 of 1556 modules cover 1814/3626
+
+C. Top 10 most-shared weak modules (x/* excluded; all 30 roots): checks scoring 0 in at least 5 of 10
+  CII-Best-Practices 10/10, Fuzzing 10/10, SAST 10/10, Maintained 9/10, Security-Policy 9/10, Branch-Protection 7/10, Pinned-Dependencies 6/10, Token-Permissions 6/10
+
+D. Audits
+  Scorecard files with data: 1294; dependency repos with data: 1277; files that are not dependency repos: 17 (all of them roots: True)
+  dependency repos failing SAST: 1033, Fuzzing: 1036, both: 890, exactly one: 289
