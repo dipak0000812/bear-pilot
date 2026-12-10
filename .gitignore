@@ -2,3 +2,4 @@ work/
 venv/
 __pycache__/
 *.json.tmp
+results/top_weak_activity.csv
