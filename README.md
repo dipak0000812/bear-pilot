@@ -2,6 +2,12 @@
 
 This is a small pilot for the OpenSSF BEAR mentorship project, "Measuring Inherited Supply Chain Risk Across Open Source Ecosystems". I built the pipeline end to end on 30 Go repositories and used it to look at the project's three questions at that scale. The sample is small and the analysis is exploratory: it shows associations in this sample, not causes.
 
+## Short answers
+
+1. **Which Scorecard checks fail most often?** Among the 1,294 repositories with Scorecard data, CII-Best-Practices (98.5%), Branch-Protection (87.9%), SAST (84.4%) and Fuzzing (80.8%) fail most often among conclusive runs. This pilot cannot say whether the pattern differs between ecosystems: none of the 33 roots-only comparisons passes the Bonferroni threshold.
+2. **How often do well-scored projects depend on low-scoring or vulnerable packages?** The median root has 32.3% of its scored dependencies below 4 but only 0.7% with a known OSV advisory. Roots with higher scores tend to have a smaller share of low-scoring dependencies (Spearman -0.55 to -0.76), but I find no clear link to known advisories.
+3. **Do many projects rely on the same few weak packages?** Many roots share the same weak packages (up to 26 of 30), but about as concentrated as dependencies in general: 14.3% of weak modules and 14.0% of all modules cover half of the edges.
+
 ## What I did
 
 - **Sample.** The 30 most-starred GitHub repositories with a `go.mod` in the root, selected on 2026-12-07 through the GitHub search API (`language:Go`, sorted by stars; the top 60 were checked for a root `go.mod`). I removed `awesome-go` because it is a list of links, not software. The pinned commits are in `roots_pinned.csv`.
@@ -11,7 +17,7 @@ This is a small pilot for the OpenSSF BEAR mentorship project, "Measuring Inheri
 - I used only advisories that were already public in OSV. I did not look for new vulnerabilities.
 - I did not use GUAC or Criticality Score in this pilot.
 
-Terms used below. A *module version* is a Go module at a specific version (a PURL). A check score runs from 0 to 10, or is -1 (*inconclusive*) when Scorecard could not evaluate it. A dependency is *low-scoring* when its repository's overall Scorecard score is below 4, and a root is *well-scored* when its own score is 7 or higher. I chose these cut-offs before running the analysis.
+Terms used below. A *module version* is a Go module at a specific version (a PURL). A check score runs from 0 to 10, or is -1 (*inconclusive*) when Scorecard could not evaluate it. A dependency is *low-scoring* when its repository's overall Scorecard score is below 4, and a root is *well-scored* when its own score is 7 or higher.
 
 ## Results
 
@@ -58,11 +64,11 @@ I compared the ecosystems pairwise with Fisher's exact test, 33 comparisons in a
 
 ### Hidden dependency risk: How often do well-scored projects depend on low-scoring or vulnerable packages?
 
-Often. All 7 roots with a Scorecard score of 7 or higher depend on at least one low-scoring repository, but they have 76 to 616 dependencies each, so that alone is not surprising. Across the 21 roots with at least 20 scored dependencies the median share of low-scoring dependencies is 32.3%. Roots with higher scores tend to have a smaller share (Spearman correlation -0.55 to -0.76 across the specifications below).
+Often for low-scoring dependencies, rarely for known advisories (see the medians below). All 7 roots with a Scorecard score of 7 or higher depend on at least one low-scoring repository, but they have 76 to 616 dependencies each, so that alone is not surprising. Across the 21 roots with at least 20 scored dependencies the median share of low-scoring dependencies is 32.3%. Roots with higher scores tend to have a smaller share (Spearman correlation -0.55 to -0.76 across the specifications below).
 
 The median share of dependencies with a known OSV advisory at the pinned version is 0.7%, and 88 of the 3,057 module versions have at least one advisory.
 
-Each row below correlates, across roots, the root's own Scorecard score with a measure of how weak its dependencies are. Rows 1 to 11 use the share of weak dependencies, measured in different ways; row 12 uses the median dependency score and row 13 the share with a known OSV advisory. `unit` says whether dependencies are counted once per (root, module version) edge or once per repository, and `min scored deps` is the number of scored dependencies a root needs to be included. P-values come from 10,000 permutations (seed 1).
+Each row below correlates, across roots, the root's own Scorecard score with a measure of how weak its dependencies are. Rows 1 to 11 use the share of weak dependencies, measured in different ways; row 12 uses the median dependency score and row 13 the share with a known OSV advisory. `unit` says whether dependencies are counted once per (root, module version) edge or once per repository, and `min scored deps` is the number of scored dependencies a root needs to be included. P-values come from 10,000 random permutations (seed 1), so they differ in the third decimal from the values in results/robustness.txt and results/confounds.txt.
 
 | specification | unit | min scored deps | N roots | Spearman rho | permutation p (10,000) |
 |---|---|---|---|---|---|
@@ -82,7 +88,7 @@ Each row below correlates, across roots, the root's own Scorecard score with a m
 
 - For row 1, the bootstrap 95% interval is -0.92 to -0.41, and leaving out any single root keeps the value between -0.84 and -0.72 (`results/robustness.txt`).
 - Whether dependencies without a Scorecard result are dropped, counted as low-scoring or counted as fine moves the correlation only between -0.73 and -0.76 (rows 1, 3, 4). Removing `golang.org/x` modules gives -0.74 (row 5). Dropping repositories shared by 5 or more roots, or 10 or more, gives -0.75 and -0.71 (rows 9, 8). Direct dependencies alone give -0.62 and indirect ones alone -0.55 (rows 10, 11).
-- The share of dependencies with a known OSV advisory is also negatively correlated with the root score (-0.39), but it is not distinguishable from zero at this sample size (p = 0.078). I do not claim a link between a root's score and known vulnerabilities.
+- The share of dependencies with a known OSV advisory is also negatively correlated with the root score (-0.39 in the table above and -0.40 in results/robustness.txt; the two scripts differ slightly in how they compute the share), but it is not distinguishable from zero at this sample size (p = 0.07 to 0.08). I do not claim a link between a root's score and known vulnerabilities.
 
 How far I would trust this:
 
@@ -103,7 +109,7 @@ I counted a module as weak when its repository scores below 4 or its module vers
 I also looked at the ten most widely shared weak modules, excluding `golang.org/x`. I report counts only and do not name them (see "Fair reporting" below):
 
 - All ten score 0 on `CII-Best-Practices`, `Fuzzing` and `SAST`; nine score 0 on `Maintained` and `Security-Policy`.
-- None of the ten repositories is archived. Six had no push in 12 months or more (five of those in 24 months or more); the other four were pushed within the last 8 months. Inactivity is common among them but not universal.
+- None of the ten repositories is archived. Six had no push in 12 months or more (five of those in 24 months or more); the other four were pushed within the last 8 months (counted from 10 December 2026). Inactivity is common among them but not universal.
 - This check used the live GitHub API once (`scripts/10_top_weak_activity.py`) and its output file is not published, so this part cannot be reproduced offline.
 
 ## Design questions
@@ -116,7 +122,7 @@ I also looked at the ten most widely shared weak modules, excluding `golang.org/
 
 **Depth.** All modules listed in each root's `go.mod`, including indirect ones, with direct and indirect dependencies reported separately. That is the module requirement list, not a call graph, and only the root `go.mod` is read.
 
-**Fair reporting.** A low Scorecard score describes visible repository practices, not code quality or the people maintaining a project. This README does not name any individual dependency as weak. The repository does contain per-package scores in `data/deps.csv`, because the analysis needs them, but the current version does not include a ranked list of the weakest packages. Two such lists were committed earlier and I removed them; they remain in the git history. If the project wants to publish names, I would follow the mentors' guidance on how.
+**Fair reporting.** A low Scorecard score describes visible repository practices, not code quality or the people maintaining a project. This README does not name any individual dependency as weak. The repository does contain per-package scores in `data/deps.csv`, because the analysis needs them, but results/summary.txt prints the ten most widely shared weak modules by name, because question 3 is about sharing, and I do not rank or discuss them in this README. Two such lists were committed earlier and I removed them; they remain in the git history. If the project wants to publish names, I would follow the mentors' guidance on how.
 
 ## How to read the scores
 
@@ -129,7 +135,7 @@ I also looked at the ten most widely shared weak modules, excluding `golang.org/
 
 - Only the root `go.mod` of each repository is analysed. Nested modules are ignored, and the dependency list is what is declared, not what the code calls.
 - OSV matches the exact module version. It does not tell whether the vulnerable code is reachable.
-- The sample is the 30 most-starred Go repositories on one day. It leans toward large infrastructure projects and may not describe smaller or less popular ones.
+- The sample is the 30 most-starred Go repositories on one day. It leans toward large infrastructure projects and may not describe smaller or less popular ones. One root, JuliusBrussee/caveman, is a skill plus a local proxy for coding agents, so it is partly prompt content. I kept it because it contains a Go proxy. It is the most influential root in my leave-one-out check, and dropping it moves rho from -0.76 to -0.84, so it weakens the association and does not create it.
 - Each correlation uses 19 to 22 roots, and the permutation p-values assume independent roots (see above).
 - Syft and the `go.mod` file differ by at most 5 modules in 6 of the 30 roots (24 match exactly). I did not investigate why.
 - Scorecard results were fetched from the public API between 2026-12-07 and 2026-12-09. The API returns its own latest scan of each repository, which is not necessarily the commit I pinned: for 12 of the 23 roots with Scorecard data the scanned commit equals the pinned commit, and the scan dates in the responses run from 2022-08-15 to 2026-12-09.
@@ -138,7 +144,7 @@ I also looked at the ten most widely shared weak modules, excluding `golang.org/
 
 ## Related work
 
-- Zahan et al. (2025), *Assumptions to Evidence: Evaluating Security Practices Adoption and Their Impact on Outcomes in the npm Ecosystem*, arXiv:2504.14026. A study of about 145,000 npm packages that relates Scorecard practice adoption to security outcomes, including the number of open vulnerabilities and how quickly vulnerabilities in dependencies are remediated and dependencies updated. It reports that higher adoption is associated with fewer vulnerabilities and faster remediation. That points the same way as my second question, but it measures different outcomes in a different ecosystem, so I do not treat it as confirmation.
+- Zahan et al. (2025), *Assumptions to Evidence: Evaluating Security Practices Adoption and Their Impact on Outcomes in the npm Ecosystem*, arXiv:2504.14026. A study of about 145,000 npm packages that relates Scorecard practice adoption to security outcomes, including the number of open vulnerabilities and how quickly vulnerabilities in dependencies are remediated and dependencies updated. It reports that higher adoption is associated with fewer vulnerabilities and faster remediation. My questions are about the practices of a project's dependencies, not about its own outcomes, so I treat it as background and not as confirmation.
 - Zahan et al. (2022), *OpenSSF Scorecard: On the Path Toward Ecosystem-wide Automated Security Metrics*, arXiv:2208.03412. Compares the security practices that Scorecard measures, and the gaps in them, across npm and PyPI packages. It is the closest to the first question.
 - Zahan et al. (2022), *Do Software Security Practices Yield Fewer Vulnerabilities?*, arXiv:2210.14884. Relates Scorecard security practices to the vulnerabilities reported for open source packages. Its abstract reports that vulnerability counts rose, not fell, as the aggregate score rose. That counts vulnerabilities in the package itself, while my analysis looks at the share of weak dependencies, so the two are not directly comparable.
 
@@ -150,29 +156,34 @@ I also looked at the ten most widely shared weak modules, excluding `golang.org/
 
 ## Reproduce
 
-Tested with Python 3.14 and Syft 1.57.2 on Ubuntu under WSL. The scripts use only the Python standard library. Raw API responses are committed under `data/raw/`, so the enrichment scripts reuse them and only call the live APIs for anything not cached.
+Tested with Python 3.14 and Syft 1.57.2 on Ubuntu under WSL. The scripts use only the Python standard library; the selection commands also need curl, jq and git. Raw API responses are committed under `data/raw/`, so the enrichment scripts reuse them and only call the live APIs for anything not cached.
 
-Selection depends on GitHub at the time you run it, so it will not return the same list; use the committed `roots_pinned.csv` to reproduce the analysis.
+Selection depends on GitHub at the time you run it, so it will not return the same list. Use the committed `roots_pinned.csv` to reproduce the analysis.
 
+```bash
 date -u +%F > selection_date.txt
 curl -s "https://api.github.com/search/repositories?q=language:Go&sort=stars&order=desc&per_page=60" | jq -r '.items[].full_name' > candidates.txt
-for r in $(cat candidates.txt); do [ "$(curl -s -o /dev/null -w '%{http_code}' https://raw.githubusercontent.com/$r/HEAD/go.mod)" = 200 ] && echo "https://github.com/$r"; done > roots_all.txt
+for r in $(cat candidates.txt); do
+  [ "$(curl -s -o /dev/null -w '%{http_code}' https://raw.githubusercontent.com/$r/HEAD/go.mod)" = 200 ] && echo "https://github.com/$r"
+done > roots_all.txt
 grep -v 'awesome-go' roots_all.txt | head -30 > roots.txt
 while read -r u; do echo "$u,$(git ls-remote "$u" HEAD | cut -f1)"; done < roots.txt > roots_pinned.csv
+```
 
-python3 scripts/01_sbom.py # go.mod at pinned commits, then Syft -> data/components.csv
-python3 scripts/02_enrich.py # Scorecard and OSV -> data/deps.csv, data/roots.csv
-python3 scripts/02b_resolve.py # go-import lookup for unmapped modules -> data/raw/gomap.json
-python3 scripts/02_enrich.py # rerun with the new mappings
-python3 scripts/03_analyze.py # Q1 and Q3 tables -> results/
-python3 scripts/04_per_root.py # per-root shares -> results/per_root_*.csv
-python3 scripts/05_robustness.py results/per_root_all.csv # bootstrap, leave-one-out
-python3 scripts/06_confounds.py # shared-dependency, direct/indirect, size checks
-python3 scripts/09_sensitivity.py # missing-data handling, concentration, audits
-python3 scripts/11_spec_table.py # all specifications -> results/spec_table.md
-python3 scripts/07_ecosystems.py # roots-only Scorecard comparison (live API for uncached repos)
-python3 scripts/08_ecosystem_tests.py
-
+```bash
+python3 scripts/01_sbom.py                                  # go.mod at pinned commits, then Syft -> data/components.csv
+python3 scripts/02_enrich.py                                # Scorecard and OSV -> data/deps.csv, data/roots.csv
+python3 scripts/02b_resolve.py                              # go-import lookup for unmapped modules -> data/raw/gomap.json
+python3 scripts/02_enrich.py                                # rerun with the new mappings
+python3 scripts/03_analyze.py                               # Q1 and Q3 tables -> results/
+python3 scripts/04_per_root.py                              # per-root shares -> results/per_root_*.csv
+python3 scripts/05_robustness.py results/per_root_all.csv   # bootstrap, leave-one-out
+python3 scripts/06_confounds.py                             # shared-dependency, direct/indirect, size checks
+python3 scripts/09_sensitivity.py                           # missing-data handling, concentration, audits
+python3 scripts/11_spec_table.py                            # all specifications -> results/spec_table.md
+python3 scripts/07_ecosystems.py | tee results/q1_ecosystems.txt          # roots-only Scorecard comparison (live API for uncached repos)
+python3 scripts/08_ecosystem_tests.py | tee results/q1_ecosystem_tests.txt
+```
 
 `scripts/10_top_weak_activity.py` calls the live GitHub API and writes a file that is not committed.
 
