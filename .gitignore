@@ -3,3 +3,5 @@ venv/
 __pycache__/
 *.json.tmp
 results/top_weak_activity.csv
+results/q3_weak_modules_*.csv
+results/q3_weak_modules_*.csv
