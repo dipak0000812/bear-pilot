@@ -129,7 +129,7 @@ These are the project's open design questions. For each I say what I did in the 
 ## How to read the scores
 
 - Scorecard looks at repository practices and does not read the code. Its own README describes the checks as heuristics with false positives and false negatives.
-- `Maintained` looks at commits and issue activity from collaborators, members and owners in the previous 90 days, and gives archived repositories the lowest score. A finished library that nobody needs to change can score 0.
+- `Maintained` gives its top score for about one commit a week over the previous 90 days, gives partial credit for issue activity by collaborators, members or owners, and gives archived repositories the lowest score. A finished library that nobody needs to change can score low, which Scorecard's own documentation notes is not necessarily a problem.
 - `CII-Best-Practices` is a badge lookup.
 - Development of `golang.org/x/*` happens on Gerrit, and the repositories under github.com/golang are mirrors, so checks based on GitHub pull requests may not describe their process. That is why I report the main correlation with and without those modules.
 
